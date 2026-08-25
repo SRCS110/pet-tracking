@@ -10,35 +10,35 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <svg viewBox="0 0 24 24" fill="var(--gold-500)" style="width:1.5rem; height:1.5rem;">
-          <ellipse cx="12" cy="15.5" rx="5.2" ry="4.6" />
-          <ellipse cx="5.2" cy="9" rx="2.1" ry="2.6" />
-          <ellipse cx="18.8" cy="9" rx="2.1" ry="2.6" />
-          <ellipse cx="8.6" cy="4.6" rx="1.9" ry="2.4" />
-          <ellipse cx="15.4" cy="4.6" rx="1.9" ry="2.4" />
-        </svg>
-        <span class="font-display">Paws &amp; Payroll</span>
+      <div class="topbar-row1">
+        <div class="brand">
+          <svg viewBox="0 0 24 24" fill="var(--gold-500)" style="width:1.4rem; height:1.4rem;">
+            <ellipse cx="12" cy="15.5" rx="5.2" ry="4.6" />
+            <ellipse cx="5.2" cy="9" rx="2.1" ry="2.6" />
+            <ellipse cx="18.8" cy="9" rx="2.1" ry="2.6" />
+            <ellipse cx="8.6" cy="4.6" rx="1.9" ry="2.4" />
+            <ellipse cx="15.4" cy="4.6" rx="1.9" ry="2.4" />
+          </svg>
+          <span class="font-display">Paws &amp; Payroll</span>
+        </div>
+        <div class="user-line">
+          <button id="sign-out" class="link-muted" style="background:none; border:none; color:var(--clay-500); font-weight:500;">Sign out</button>
+        </div>
       </div>
       <nav class="nav">
         <a href="index.html" class="active">Clients</a>
         <a href="invoices.html">Invoices</a>
       </nav>
-      <div style="display:flex; align-items:center; gap:0.75rem;">
-        <span class="text-muted" id="user-email" style="font-size:0.875rem;"></span>
-        <button id="sign-out" class="btn btn-ghost" style="color:var(--clay-500); padding:0;">Sign out</button>
-      </div>
     </div>
   </header>
 
   <main>
-    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem; gap:1rem; flex-wrap:wrap;">
-      <div>
-        <h1 class="font-display" style="font-size:1.5rem; font-weight:600; margin:0;">Clients</h1>
-        <p class="text-muted" style="font-size:0.875rem; margin:0.25rem 0 0;">
-          Track billable days per client, then generate an invoice when you're ready.
-        </p>
-      </div>
+    <div class="page-header">
+      <h1 class="page-title font-display">Clients</h1>
+      <p class="page-subtitle">Track billable days per client, then generate an invoice when you're ready.</p>
+    </div>
+
+    <div class="action-bar">
       <button id="add-client-btn" class="btn btn-gold">+ Add client</button>
     </div>
 

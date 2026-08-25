@@ -124,7 +124,7 @@
         .map(
           (entry) => `
         <li style="padding:0.6rem 0; border-top:1px solid var(--moss-50); display:flex; gap:0.75rem; align-items:flex-start;">
-          <input type="checkbox" data-entry="${entry.id}" ${selected.has(entry.id) ? 'checked' : ''} style="margin-top:0.2rem; width:auto;" />
+          <input type="checkbox" data-entry="${entry.id}" ${selected.has(entry.id) ? 'checked' : ''} style="margin-top:0.15rem; width:22px; height:22px; min-height:0; accent-color:var(--moss-700); flex-shrink:0;" />
           <div style="flex:1;">
             <div style="font-size:0.875rem; font-weight:500;">${formatDate(entry.entry_date)}</div>
             ${entry.services?.length ? `<div class="text-muted" style="font-size:0.75rem;">${escapeHtml(entry.services.join(', '))}</div>` : ''}

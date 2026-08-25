@@ -46,7 +46,7 @@
       .map((client) => {
         const days = unbilled[client.id] || 0
         return `
-        <a class="card" href="client.html?id=${client.id}" style="display:block;">
+        <a class="card client-card" href="client.html?id=${client.id}">
           <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:0.75rem;">
             <div>
               <h3 class="font-display" style="font-weight:600; margin:0;">${escapeHtml(client.name)}</h3>

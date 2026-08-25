@@ -10,24 +10,25 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <svg viewBox="0 0 24 24" fill="var(--gold-500)" style="width:1.5rem; height:1.5rem;">
-          <ellipse cx="12" cy="15.5" rx="5.2" ry="4.6" />
-          <ellipse cx="5.2" cy="9" rx="2.1" ry="2.6" />
-          <ellipse cx="18.8" cy="9" rx="2.1" ry="2.6" />
-          <ellipse cx="8.6" cy="4.6" rx="1.9" ry="2.4" />
-          <ellipse cx="15.4" cy="4.6" rx="1.9" ry="2.4" />
-        </svg>
-        <span class="font-display">Paws &amp; Payroll</span>
+      <div class="topbar-row1">
+        <div class="brand">
+          <svg viewBox="0 0 24 24" fill="var(--gold-500)" style="width:1.4rem; height:1.4rem;">
+            <ellipse cx="12" cy="15.5" rx="5.2" ry="4.6" />
+            <ellipse cx="5.2" cy="9" rx="2.1" ry="2.6" />
+            <ellipse cx="18.8" cy="9" rx="2.1" ry="2.6" />
+            <ellipse cx="8.6" cy="4.6" rx="1.9" ry="2.4" />
+            <ellipse cx="15.4" cy="4.6" rx="1.9" ry="2.4" />
+          </svg>
+          <span class="font-display">Paws &amp; Payroll</span>
+        </div>
+        <div class="user-line">
+          <button id="sign-out" class="link-muted" style="background:none; border:none; color:var(--clay-500); font-weight:500;">Sign out</button>
+        </div>
       </div>
       <nav class="nav">
         <a href="index.html">Clients</a>
         <a href="invoices.html">Invoices</a>
       </nav>
-      <div style="display:flex; align-items:center; gap:0.75rem;">
-        <span class="text-muted" id="user-email" style="font-size:0.875rem;"></span>
-        <button id="sign-out" class="btn btn-ghost" style="color:var(--clay-500); padding:0;">Sign out</button>
-      </div>
     </div>
   </header>
 
@@ -37,32 +38,30 @@
     <div id="client-loading" class="text-muted" style="font-size:0.875rem; margin-top:1rem;">Loading…</div>
 
     <div id="client-content" style="display:none;">
-      <div style="display:flex; align-items:flex-start; justify-content:space-between; margin:0.75rem 0 1.5rem; flex-wrap:wrap; gap:1rem;">
-        <div>
-          <h1 class="font-display" id="client-name" style="font-size:1.5rem; font-weight:600; margin:0;"></h1>
-          <p class="text-muted" id="client-pet" style="font-size:0.875rem; margin:0.15rem 0 0;"></p>
-          <p class="text-muted" id="client-notes" style="font-size:0.875rem; margin:0.25rem 0 0; max-width:28rem;"></p>
-        </div>
-        <div style="text-align:right;">
-          <p class="text-muted" style="font-size:0.875rem; margin:0;">Daily rate</p>
-          <p class="font-mono" id="client-rate" style="font-size:1.1rem; font-weight:600; margin:0.1rem 0;"></p>
-          <button id="edit-client-btn" class="link-muted" style="background:none; border:none; font-size:0.875rem;">Edit client</button>
+      <div style="margin:0.9rem 0 1.5rem;">
+        <h1 class="font-display" id="client-name" style="font-size:1.35rem; font-weight:600; margin:0;"></h1>
+        <p class="text-muted" id="client-pet" style="font-size:0.875rem; margin:0.15rem 0 0;"></p>
+        <p class="text-muted" id="client-notes" style="font-size:0.875rem; margin:0.35rem 0 0;"></p>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.85rem; padding-top:0.85rem; border-top:1px solid var(--moss-100);">
+          <div>
+            <p class="text-muted" style="font-size:0.8rem; margin:0;">Daily rate</p>
+            <p class="font-mono" id="client-rate" style="font-size:1.1rem; font-weight:600; margin:0.1rem 0 0;"></p>
+          </div>
+          <button id="edit-client-btn" class="link-muted" style="background:none; border:none; font-size:0.875rem; min-height:var(--tap);">Edit client</button>
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;" id="two-col">
+      <div style="display:flex; flex-direction:column; gap:1.25rem;">
         <div class="card">
           <h3 class="font-display" style="font-weight:600; margin:0 0 1rem;">Log a billable day</h3>
           <form id="entry-form">
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
-              <div class="field" style="margin-bottom:0;">
-                <label for="entry-date">Date</label>
-                <input type="date" id="entry-date" required />
-              </div>
-              <div class="field" style="margin-bottom:0;">
-                <label for="entry-notes">Notes (optional)</label>
-                <input id="entry-notes" placeholder="e.g. left extra food" />
-              </div>
+            <div class="field">
+              <label for="entry-date">Date</label>
+              <input type="date" id="entry-date" required />
+            </div>
+            <div class="field">
+              <label for="entry-notes">Notes (optional)</label>
+              <input id="entry-notes" placeholder="e.g. left extra food" />
             </div>
             <label style="margin-bottom:0.5rem;">Services provided (shown on the invoice description)</label>
             <div id="service-chips" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;"></div>

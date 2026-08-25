@@ -51,4 +51,5 @@
 
   document.getElementById('loading').style.display = 'none'
   document.getElementById('sheet').style.display = 'block'
+  document.getElementById('print-btn').style.display = 'block'
 })()

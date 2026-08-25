@@ -10,36 +10,34 @@
 <body>
   <header class="topbar no-print">
     <div class="topbar-inner">
-      <div class="brand">
-        <svg viewBox="0 0 24 24" fill="var(--gold-500)" style="width:1.5rem; height:1.5rem;">
-          <ellipse cx="12" cy="15.5" rx="5.2" ry="4.6" />
-          <ellipse cx="5.2" cy="9" rx="2.1" ry="2.6" />
-          <ellipse cx="18.8" cy="9" rx="2.1" ry="2.6" />
-          <ellipse cx="8.6" cy="4.6" rx="1.9" ry="2.4" />
-          <ellipse cx="15.4" cy="4.6" rx="1.9" ry="2.4" />
-        </svg>
-        <span class="font-display">Paws &amp; Payroll</span>
+      <div class="topbar-row1">
+        <div class="brand">
+          <svg viewBox="0 0 24 24" fill="var(--gold-500)" style="width:1.4rem; height:1.4rem;">
+            <ellipse cx="12" cy="15.5" rx="5.2" ry="4.6" />
+            <ellipse cx="5.2" cy="9" rx="2.1" ry="2.6" />
+            <ellipse cx="18.8" cy="9" rx="2.1" ry="2.6" />
+            <ellipse cx="8.6" cy="4.6" rx="1.9" ry="2.4" />
+            <ellipse cx="15.4" cy="4.6" rx="1.9" ry="2.4" />
+          </svg>
+          <span class="font-display">Paws &amp; Payroll</span>
+        </div>
+        <div class="user-line">
+          <button id="sign-out" class="link-muted" style="background:none; border:none; color:var(--clay-500); font-weight:500;">Sign out</button>
+        </div>
       </div>
       <nav class="nav">
         <a href="index.html">Clients</a>
         <a href="invoices.html">Invoices</a>
       </nav>
-      <div style="display:flex; align-items:center; gap:0.75rem;">
-        <span class="text-muted" id="user-email" style="font-size:0.875rem;"></span>
-        <button id="sign-out" class="btn btn-ghost" style="color:var(--clay-500); padding:0;">Sign out</button>
-      </div>
     </div>
   </header>
 
   <main>
-    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
-      <a href="invoices.html" class="link-muted" style="font-size:0.875rem;">← All invoices</a>
-      <button id="print-btn" class="btn btn-gold">Print / Save as PDF</button>
-    </div>
+    <a href="invoices.html" class="link-muted no-print" style="font-size:0.875rem; display:inline-block; margin-bottom:1rem;">← All invoices</a>
 
     <div id="loading" class="text-muted" style="font-size:0.875rem;">Loading…</div>
 
-    <div id="sheet" class="card print-sheet" style="display:none; max-width:40rem; margin:0 auto; padding:2.5rem;">
+    <div id="sheet" class="card print-sheet" style="display:none; margin:0 auto; padding:1.5rem;">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:2rem;">
         <div style="display:flex; align-items:center; gap:0.5rem;">
           <svg viewBox="0 0 24 24" fill="var(--gold-500)" style="width:1.75rem; height:1.75rem;">
@@ -101,6 +99,10 @@
         Services: feeding, fresh water, walking, playtime, waste cleanup, and other pet care as logged per visit day.
       </p>
     </div>
+
+    <button id="print-btn" class="btn btn-gold btn-block no-print" style="margin-top:1.25rem; display:none;">
+      Print / Save as PDF
+    </button>
   </main>
 
   <script src="js/config.js"></script>
