@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoices — Paws &amp; Payroll</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="var(--gold-500)" style="width:1.5rem; height:1.5rem;">
+          <ellipse cx="12" cy="15.5" rx="5.2" ry="4.6" />
+          <ellipse cx="5.2" cy="9" rx="2.1" ry="2.6" />
+          <ellipse cx="18.8" cy="9" rx="2.1" ry="2.6" />
+          <ellipse cx="8.6" cy="4.6" rx="1.9" ry="2.4" />
+          <ellipse cx="15.4" cy="4.6" rx="1.9" ry="2.4" />
+        </svg>
+        <span class="font-display">Paws &amp; Payroll</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Clients</a>
+        <a href="invoices.html" class="active">Invoices</a>
+      </nav>
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span class="text-muted" id="user-email" style="font-size:0.875rem;"></span>
+        <button id="sign-out" class="btn btn-ghost" style="color:var(--clay-500); padding:0;">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="font-display" style="font-size:1.5rem; font-weight:600; margin:0;">Invoices</h1>
+    <p class="text-muted" style="font-size:0.875rem; margin:0.25rem 0 1.5rem;">
+      Generated from billable days. Mark paid once you've been reimbursed.
+    </p>
+
+    <div id="loading" class="text-muted" style="font-size:0.875rem;">Loading…</div>
+    <div id="empty" class="empty" style="display:none;">
+      <p style="margin:0;">No invoices yet — generate one from a client's unbilled days.</p>
+    </div>
+
+    <div class="card" id="table-wrap" style="display:none; padding:0; overflow:hidden;">
+      <table>
+        <thead>
+          <tr>
+            <th>Invoice</th>
+            <th>Client</th>
+            <th>Period</th>
+            <th>Days</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="invoice-rows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/invoices.js"></script>
+</body>
+</html>

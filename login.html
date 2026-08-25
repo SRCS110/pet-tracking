@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in — Paws &amp; Payroll</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+  <div style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1.5rem;">
+    <div style="width:100%; max-width:24rem;">
+      <div style="display:flex; align-items:center; justify-content:center; gap:0.5rem; margin-bottom:2rem;">
+        <svg viewBox="0 0 24 24" fill="var(--gold-500)" style="width:2rem; height:2rem;">
+          <ellipse cx="12" cy="15.5" rx="5.2" ry="4.6" />
+          <ellipse cx="5.2" cy="9" rx="2.1" ry="2.6" />
+          <ellipse cx="18.8" cy="9" rx="2.1" ry="2.6" />
+          <ellipse cx="8.6" cy="4.6" rx="1.9" ry="2.4" />
+          <ellipse cx="15.4" cy="4.6" rx="1.9" ry="2.4" />
+        </svg>
+        <span class="font-display" style="font-size:1.5rem; font-weight:600;">Paws &amp; Payroll</span>
+      </div>
+
+      <div class="card">
+        <h1 class="font-display" id="mode-title" style="font-size:1.1rem; font-weight:600; margin:0 0 0.25rem;">Sign in</h1>
+        <p class="text-muted" id="mode-subtitle" style="font-size:0.875rem; margin:0 0 1.25rem;">
+          Log billable days and send invoices.
+        </p>
+
+        <form id="auth-form">
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" required minlength="6" />
+          </div>
+          <p class="text-error" id="error" style="display:none;"></p>
+          <button class="btn btn-primary btn-block" id="submit-btn" type="submit">Sign in</button>
+        </form>
+
+        <button id="toggle-mode" class="link-muted btn-block" style="background:none; border:none; margin-top:1rem;">
+          Don't have an account? Sign up
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

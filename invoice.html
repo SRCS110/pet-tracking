@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice — Paws &amp; Payroll</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="var(--gold-500)" style="width:1.5rem; height:1.5rem;">
+          <ellipse cx="12" cy="15.5" rx="5.2" ry="4.6" />
+          <ellipse cx="5.2" cy="9" rx="2.1" ry="2.6" />
+          <ellipse cx="18.8" cy="9" rx="2.1" ry="2.6" />
+          <ellipse cx="8.6" cy="4.6" rx="1.9" ry="2.4" />
+          <ellipse cx="15.4" cy="4.6" rx="1.9" ry="2.4" />
+        </svg>
+        <span class="font-display">Paws &amp; Payroll</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Clients</a>
+        <a href="invoices.html">Invoices</a>
+      </nav>
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span class="text-muted" id="user-email" style="font-size:0.875rem;"></span>
+        <button id="sign-out" class="btn btn-ghost" style="color:var(--clay-500); padding:0;">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+      <a href="invoices.html" class="link-muted" style="font-size:0.875rem;">← All invoices</a>
+      <button id="print-btn" class="btn btn-gold">Print / Save as PDF</button>
+    </div>
+
+    <div id="loading" class="text-muted" style="font-size:0.875rem;">Loading…</div>
+
+    <div id="sheet" class="card print-sheet" style="display:none; max-width:40rem; margin:0 auto; padding:2.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:2rem;">
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <svg viewBox="0 0 24 24" fill="var(--gold-500)" style="width:1.75rem; height:1.75rem;">
+            <ellipse cx="12" cy="15.5" rx="5.2" ry="4.6" />
+            <ellipse cx="5.2" cy="9" rx="2.1" ry="2.6" />
+            <ellipse cx="18.8" cy="9" rx="2.1" ry="2.6" />
+            <ellipse cx="8.6" cy="4.6" rx="1.9" ry="2.4" />
+            <ellipse cx="15.4" cy="4.6" rx="1.9" ry="2.4" />
+          </svg>
+          <span class="font-display" style="font-size:1.25rem; font-weight:600;">Paws &amp; Payroll</span>
+        </div>
+        <div class="ticket">
+          <p class="text-muted" style="font-size:0.625rem; text-transform:uppercase; letter-spacing:0.05em; margin:0;">Invoice</p>
+          <p class="font-mono" id="inv-number" style="font-weight:600; margin:0.1rem 0 0;"></p>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2rem; font-size:0.875rem;">
+        <div>
+          <p class="text-muted" style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; margin:0 0 0.25rem;">Billed to</p>
+          <p id="bill-name" style="font-weight:500; margin:0;"></p>
+          <p id="bill-pet" class="text-muted" style="margin:0;"></p>
+          <p id="bill-email" class="text-muted" style="margin:0;"></p>
+        </div>
+        <div style="text-align:right;">
+          <p class="text-muted" style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; margin:0 0 0.25rem;">Details</p>
+          <p id="inv-issued" style="margin:0;"></p>
+          <p id="inv-period" style="margin:0;"></p>
+          <p id="inv-status" style="font-weight:500; text-transform:capitalize; margin:0.25rem 0 0;"></p>
+        </div>
+      </div>
+
+      <table style="margin-bottom:1.5rem;">
+        <thead>
+          <tr>
+            <th style="padding:0.5rem 0;">Date</th>
+            <th style="padding:0.5rem 0;">Services</th>
+          </tr>
+        </thead>
+        <tbody id="entry-rows"></tbody>
+      </table>
+
+      <div style="border-top:1px solid var(--moss-100); padding-top:1rem; font-size:0.875rem;">
+        <div style="display:flex; justify-content:space-between; color:var(--moss-500); margin-bottom:0.25rem;">
+          <span>Days billed</span>
+          <span class="font-mono" id="sum-days" style="color:var(--moss-900);"></span>
+        </div>
+        <div style="display:flex; justify-content:space-between; color:var(--moss-500); margin-bottom:0.25rem;">
+          <span>Daily rate</span>
+          <span class="font-mono" id="sum-rate" style="color:var(--moss-900);"></span>
+        </div>
+        <div class="font-display" style="display:flex; justify-content:space-between; font-size:1.1rem; font-weight:600; padding-top:0.5rem;">
+          <span>Total due</span>
+          <span class="font-mono" id="sum-total"></span>
+        </div>
+      </div>
+
+      <p class="text-muted" style="font-size:0.75rem; margin-top:2rem;">
+        Services: feeding, fresh water, walking, playtime, waste cleanup, and other pet care as logged per visit day.
+      </p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/invoicePrint.js"></script>
+</body>
+</html>
